@@ -18,12 +18,15 @@ from ap_common.constants import (
 logger = logging.getLogger(__name__)
 
 
-def get_date_directory(lights_dir: Path, date_dir_pattern: str) -> Path:
+def get_date_directory(
+    lights_dir: Path, date_dir_pattern: str, stop_at: Optional[Path] = None
+) -> Path:
     """
     Find the parent directory matching date pattern where masters should be copied.
 
     Searches upward from lights_dir for a directory matching date_dir_pattern.
-    If no match found, returns lights_dir itself (leaf directory).
+    If no match found, returns lights_dir itself (leaf directory) and logs a
+    warning, since masters then land in the leaf directory.
 
     This assumes other tools in the suite create directories following the pattern
     (e.g., DATE_YYYY-MM-DD). The pattern is configurable for flexibility.
@@ -31,20 +34,22 @@ def get_date_directory(lights_dir: Path, date_dir_pattern: str) -> Path:
     Args:
         lights_dir: Directory containing light frames (or parent thereof)
         date_dir_pattern: Regex pattern to match date directory
+        stop_at: If given, the upward search stops before this directory
+            (so a match above the blink tree is never used)
 
     Returns:
         Path to directory where masters should be copied
     """
     # Search upward for directory matching date pattern
     current = lights_dir
-    while current.parent != current:  # Stop at filesystem root
+    while current.parent != current and current != stop_at:  # Stop at root
         if re.match(date_dir_pattern, current.name):
             logger.debug(f"Found date directory: {current}")
             return current
         current = current.parent
 
     # No date directory found - use leaf directory
-    logger.debug(
+    logger.warning(
         f"No directory matching pattern '{date_dir_pattern}' found, "
         f"using leaf directory: {lights_dir}"
     )
