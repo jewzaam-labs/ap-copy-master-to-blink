@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from typing import Optional, Tuple
 
-from ap_common import setup_logging, replace_env_vars, resolve_path
+from ap_common import positive_int, setup_logging, replace_env_vars, resolve_path
 
 from . import config
 from .config import EXIT_SUCCESS, EXIT_ERROR
@@ -64,14 +64,6 @@ def print_header(library_dir: Path, blink_dir: Path, dry_run: bool) -> None:
     print(f"Blink:   {blink_dir}")
     print(f"Dry-run: {dry_run}")
     print(f"{'='*70}\n")
-
-
-def _positive_int(value: str) -> int:
-    """argparse type: integer >= 1."""
-    n = int(value)
-    if n < 1:
-        raise argparse.ArgumentTypeError(f"must be >= 1, got {n}")
-    return n
 
 
 def main() -> int:
@@ -148,7 +140,7 @@ Examples:
 
     parser.add_argument(
         "--picker-limit",
-        type=_positive_int,
+        type=positive_int,
         default=5,
         metavar="N",
         help="Max older/newer flat dates to show in interactive picker "
