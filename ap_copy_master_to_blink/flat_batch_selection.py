@@ -248,6 +248,11 @@ def pre_prompt_flat_selections(
                     needs_selection = True
                     break
 
+        # Exact flats for this date: advance the cutoff now so prompts for
+        # later dates see it (oldest-first cascade)
+        if not needs_selection and representative_light is not None:
+            update_cutoff(state, blink_dir_str, light_date)
+
         # Prompt once for this date if needed
         if needs_selection and representative_light is not None:
             selected_date = resolve_flat_for_date(

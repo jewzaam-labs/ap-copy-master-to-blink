@@ -130,6 +130,7 @@ def pick_flat_date(
 
     Returns:
         Selected date, or None if user chose "None of these (rig changed)"
+        or cancelled with Ctrl+C (callers cannot tell the two apart)
 
     Raises:
         Exception: If questionary fails (no TTY, etc.)

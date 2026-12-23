@@ -117,10 +117,11 @@ def process_blink_directory(
     # (lights from multiple targets may share the same calibration config)
     date_dirs_by_group: Dict[Tuple, Set[Path]] = {
         config_key: {
-            get_date_directory(
-                Path(light[NORMALIZED_HEADER_FILENAME]).parent, date_dir_pattern
-            )
-            for light in lights
+            get_date_directory(light_dir, date_dir_pattern, stop_at=blink_dir)
+            # unique parents: one lookup (and one fallback warning) per directory
+            for light_dir in {
+                Path(light[NORMALIZED_HEADER_FILENAME]).parent for light in lights
+            }
         }
         for config_key, lights in groups.items()
     }
