@@ -12,6 +12,8 @@ This tool is part of the astrophotography pipeline. For comprehensive documentat
 - [Pipeline Overview](https://github.com/jewzaam/ap-base/blob/main/docs/index.md) - Full pipeline documentation
 - [Workflow Guide](https://github.com/jewzaam/ap-base/blob/main/docs/workflow.md) - Detailed workflow with diagrams
 - [ap-copy-master-to-blink Reference](https://github.com/jewzaam/ap-base/blob/main/docs/tools/ap-copy-master-to-blink.md) - API reference for this tool
+- [Flat Matching Design](docs/flat-matching-design.md) - Flexible flat date matching and state file
+- [Test Plan](TEST_PLAN.md) - Test coverage plan
 
 ## Overview
 
@@ -30,18 +32,18 @@ This tool is part of the astrophotography pipeline. For comprehensive documentat
 
 ## Installation
 
-### From Git
-
-```bash
-pip install git+https://github.com/jewzaam/ap-copy-master-to-blink.git
-```
-
 ### Development
 
 ```bash
 git clone https://github.com/jewzaam/ap-copy-master-to-blink.git
 cd ap-copy-master-to-blink
 make install-dev
+```
+
+### From Git
+
+```bash
+pip install git+https://github.com/jewzaam/ap-copy-master-to-blink.git
 ```
 
 ## Usage
