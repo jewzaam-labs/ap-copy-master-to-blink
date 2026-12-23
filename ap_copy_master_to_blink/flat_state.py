@@ -28,14 +28,19 @@ def load_state(state_path: Path) -> Dict[str, str]:
 
     Returns:
         Dictionary mapping blink directory path to cutoff date string.
-        Returns empty dict if file does not exist.
+        Returns empty dict if file does not exist or cannot be parsed
+        (a warning is logged; saving later replaces the unreadable file).
     """
     if not state_path.exists():
         logger.debug(f"State file does not exist: {state_path}")
         return {}
 
-    with open(state_path, "r") as f:
-        data = yaml.safe_load(f)
+    try:
+        with open(state_path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+    except (yaml.YAMLError, OSError, UnicodeDecodeError) as e:  # fmt: skip
+        logger.warning(f"Could not read state file {state_path}, using defaults: {e}")
+        return {}
 
     if data is None:
         return {}
@@ -63,7 +68,7 @@ def save_state(state_path: Path, state: Dict[str, str]) -> None:
     """
     state_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with open(state_path, "w") as f:
+    with open(state_path, "w", encoding="utf-8") as f:
         yaml.dump(state, f, default_flow_style=False)
 
     logger.debug(f"Saved state file with {len(state)} entries")
